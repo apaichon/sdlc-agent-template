@@ -3,6 +3,12 @@
 All notable changes to this skill are recorded here. The skill version is
 recorded in every generated project's `docs/sdlc/_meta.yaml`.
 
+## [0.2.1] — 2026-10-05
+
+- Added a planning-first usage guide with a review gate before implementation.
+- Added a complete SDLC lifecycle guide covering planning, building, testing, bug fixes, releases, deployments, rollbacks, and retrospectives.
+- Linked both operator guides from the main README.
+
 ## [0.2.0] — 2026-10-05
 
 - Added stable numeric prefixes for generated SDLC artifact folders, from `01-roadmap` through `10-growth`.

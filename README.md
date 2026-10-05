@@ -4,6 +4,10 @@ A Claude Code / Codex **skill** that scaffolds a complete SDLC-aware agent team 
 
 See [`SKILL.md`](./SKILL.md) for the full skill spec and [`workflow.md`](./workflow.md) for the procedure the skill follows on every invocation.
 
+For a planning-only workflow that generates roadmap, requirement, design, ADR, task, test, deployment, operations, and sprint documents for review before implementation, see [`PLANNING-GUIDE.md`](./PLANNING-GUIDE.md).
+
+For the complete planning, build, testing, bug-fix, release, deployment, and retrospective loop, see [`FULL-LIFECYCLE-GUIDE.md`](./FULL-LIFECYCLE-GUIDE.md).
+
 ## Install from git
 
 The repo root **is** the skill. Clone it into your skills directory under the skill name.
@@ -85,7 +89,7 @@ Runs the node test suite under `tests/`.
 
 ## Version
 
-Current: **0.2.0**. The version is stamped into every generated project's `docs/sdlc/_meta.yaml`. See [`CHANGELOG.md`](./CHANGELOG.md) for history.
+Current: **0.2.1**. The version is stamped into every generated project's `docs/sdlc/_meta.yaml`. See [`CHANGELOG.md`](./CHANGELOG.md) for history.
 
 ## License
 
