@@ -149,7 +149,7 @@ if (type === 'task' && changed.fm.status === 'blocked' && Array.isArray(changed.
 
 // Rule: requirement -> cancelled cancels implementing tasks that are not done
 if (type === 'requirement' && status === 'cancelled') {
-  const docsRoot = join(root, ROOT, 'tasks');
+  const docsRoot = join(root, ROOT, '03-tasks');
   if (existsSync(docsRoot)) {
     for (const name of readdirSync(docsRoot)) {
       const p = join(docsRoot, name);

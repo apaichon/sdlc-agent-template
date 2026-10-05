@@ -67,7 +67,7 @@ git branch -d feature/TASK-0042-add-voice-intent-router  # local
 A task is "locked" to its owner when:
 
 ```yaml
-# docs/sdlc/tasks/TASK-0042.md frontmatter
+# docs/sdlc/03-tasks/TASK-0042.md frontmatter
 owner: backend-dev
 status: in_progress
 ```
@@ -193,7 +193,7 @@ coordination:
   goal: REQ-0012
   mode: parallel        # sync | parallel | resync
   tasks: [TASK-0042, TASK-0043, TASK-0044]
-  resync_trigger: "any merge to develop affecting docs/sdlc/designs/DES-0007"
+  resync_trigger: "any merge to develop affecting docs/sdlc/04-designs/DES-0007"
 ```
 
 ## 6. PR rules
@@ -233,7 +233,7 @@ Hotfix procedure mirrors release but branches off `main` and bumps `PATCH`.
 Each release tag must round-trip to a `DEP-XXXX` entry:
 
 ```yaml
-# docs/sdlc/deployments/DEP-0007.md
+# docs/sdlc/07-deployments/DEP-0007.md
 id: DEP-0007
 type: deployment
 status: done

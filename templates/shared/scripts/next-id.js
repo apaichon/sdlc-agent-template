@@ -1,20 +1,21 @@
 #!/usr/bin/env node
 // Returns the next free zero-padded ID for a given SDLC artifact type by scanning the docs/sdlc/<dir>/ folder.
 // Usage: node scripts/next-id.js <type>
-// Types: requirement|design|task|test|deployment|operation|adr|sprint
+// Types: roadmap|requirement|task|design|adr|test|deployment|operation|sprint
 
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const MAP = {
-  requirement: { dir: 'requirements', prefix: 'REQ' },
-  design:      { dir: 'designs',      prefix: 'DES' },
-  task:        { dir: 'tasks',        prefix: 'TASK' },
-  test:        { dir: 'tests',        prefix: 'TEST' },
-  deployment:  { dir: 'deployments',  prefix: 'DEP' },
-  operation:   { dir: 'operations',   prefix: 'OPS' },
-  adr:         { dir: 'adrs',         prefix: 'ADR' },
-  sprint:      { dir: 'sprints',      prefix: 'SPRINT' }
+  roadmap:     { dir: '01-roadmap',      prefix: 'ROADMAP' },
+  requirement: { dir: '02-requirements', prefix: 'REQ' },
+  task:        { dir: '03-tasks',        prefix: 'TASK' },
+  design:      { dir: '04-designs',      prefix: 'DES' },
+  adr:         { dir: '05-adrs',         prefix: 'ADR' },
+  test:        { dir: '06-tests',        prefix: 'TEST' },
+  deployment:  { dir: '07-deployments',  prefix: 'DEP' },
+  operation:   { dir: '08-operations',   prefix: 'OPS' },
+  sprint:      { dir: '09-sprints',      prefix: 'SPRINT' }
 };
 
 const PAD = 4;

@@ -7,7 +7,7 @@ description: Use when recording and executing a deployment.
 
 ## Steps
 1. Run `node scripts/next-id.js deployment`.
-2. Copy `docs/sdlc/_templates/deployment.md` to `docs/sdlc/deployments/<ID>-<slug>.md`.
+2. Copy `docs/sdlc/_templates/deployment.md` to `docs/sdlc/07-deployments/<ID>-<slug>.md`.
 3. Ask for environment, version (SemVer `vX.Y.Z`), and the task IDs whose merges are bundled in this release.
 4. For a planned release: invoke `git-workflow release-start <X.Y.0>` first, stabilize, then `git-workflow release-finish <X.Y.0>` which tags `main`. For a hotfix: `git-workflow hotfix-start` / `hotfix-finish`. Either way, the resulting tag goes into the DEP frontmatter as `git_tag: vX.Y.Z` and `release_branch: release/X.Y.0` (or `hotfix/...`).
 5. Run the deploy command. On success, set `status: done`; otherwise leave `in_progress` or set `blocked` with a note.

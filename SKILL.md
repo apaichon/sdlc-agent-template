@@ -1,7 +1,7 @@
 ---
 name: sdlc-agent-template
 description: Use when starting a new software project and you want a complete SDLC-aware agent team (role-based sub-agents, helper skills, typed markdown doc model with dependency graph, sprint retrospectives, optional auto-propagation hook). Generates output for Claude Code, Codex, or both.
-version: 0.1.0
+version: 0.2.0
 ---
 
 # SDLC Agent Template
@@ -12,7 +12,8 @@ Scaffolds a complete SDLC-aware agent team for a new software project.
 
 - Role-based **sub-agents** (PM, architect, dev per role, QA, DevOps, docs, orchestrator) for Claude Code and/or Codex.
 - A fleet of **helper skills** (`requirement-author`, `design-author`, `task-implementer`, `code-reviewer`, `test-writer`, `test-runner`, `deploy-runner`, `incident-responder`, `sprint-planner`, `sprint-retrospective`, `task-progress-update`, `sdlc-graph-export`, `risk-review`, `docs-updater`).
-- A **typed markdown document model** under `docs/sdlc/` with frontmatter that doubles as a queryable dependency graph (requirements → designs → tasks → tests → deployments → operations).
+- A numbered **typed markdown document model** under `docs/sdlc/` with frontmatter that doubles as a queryable dependency graph (roadmap → requirements → designs → tasks → tests → deployments → operations).
+- Requirement and task templates with fillable 5W1H canvases, Mermaid graphs, executable workflows, and measurable outcomes.
 - A `scripts/sdlc-graph.js` exporter that walks the docs and emits `_graph.json` + `_graph.mmd`.
 - A `scripts/sdlc-propagate.js` engine that propagates `status:` changes across linked docs.
 - **Opt-in** Claude PostToolUse hook that runs propagation automatically on every doc edit.
@@ -47,4 +48,4 @@ Follow `workflow.md` step by step. Use `inputs-schema.md` as the source of truth
 
 ## Version
 
-Current: 0.1.0. The version is stamped into every generated project's `docs/sdlc/_meta.yaml`. See `CHANGELOG.md` for history.
+Current: 0.2.0. The version is stamped into every generated project's `docs/sdlc/_meta.yaml`. See `CHANGELOG.md` for history.

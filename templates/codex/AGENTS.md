@@ -6,7 +6,7 @@ Tech stack: {{TECH_STACK_LIST}}.
 
 ## Roster
 
-- `pm-agent` — captures requirements, plans sprints. See `agents/pm-agent.md`.
+- `pm-agent` — defines roadmap outcomes, captures 5W1H requirements, decomposes tasks, and plans sprints. See `agents/pm-agent.md`.
 - `architect-agent` — owns designs and ADRs. See `agents/architect-agent.md`.
 - One `{role}-dev-agent` per dev role (with `-N` suffix where count > 1). See `agents/`.
 - `qa-agent` — writes and runs tests. See `agents/qa-agent.md`.

@@ -69,8 +69,8 @@ Flags:
 ## What it generates
 
 - Role-based **sub-agents** for Claude Code and/or Codex.
-- Helper skills: `requirement-author`, `design-author`, `task-implementer`, `code-reviewer`, `test-writer`, `test-runner`, `deploy-runner`, `incident-responder`, `sprint-planner`, `sprint-retrospective`, `task-progress-update`, `sdlc-graph-export`, `risk-review`, `docs-updater`, `adr-writer`, `git-workflow`.
-- A typed-markdown doc model under `docs/sdlc/` whose frontmatter doubles as a dependency graph (requirements → designs → tasks → tests → deployments → operations).
+- Helper skills: `roadmap-author`, `requirement-author`, `task-author`, `design-author`, `task-implementer`, `code-reviewer`, `test-writer`, `test-runner`, `deploy-runner`, `incident-responder`, `sprint-planner`, `sprint-retrospective`, `task-progress-update`, `sdlc-graph-export`, `risk-review`, `docs-updater`, `adr-writer`, `git-workflow`.
+- A numbered typed-markdown doc model under `docs/sdlc/` whose frontmatter doubles as a dependency graph (roadmap → requirements → designs → tasks → tests → deployments → operations). Requirement and task templates include 5W1H canvases, Mermaid graphs, workflows, and explicit outcomes.
 - `scripts/sdlc-graph.js` — walks the docs and emits `_graph.json` + `_graph.mmd`.
 - `scripts/sdlc-propagate.js` — propagates `status:` changes across linked docs.
 - `.claude/settings.snippet.json` — opt-in PostToolUse hook that runs propagation automatically on every doc edit.
@@ -85,7 +85,7 @@ Runs the node test suite under `tests/`.
 
 ## Version
 
-Current: **0.1.0**. The version is stamped into every generated project's `docs/sdlc/_meta.yaml`. See [`CHANGELOG.md`](./CHANGELOG.md) for history.
+Current: **0.2.0**. The version is stamped into every generated project's `docs/sdlc/_meta.yaml`. See [`CHANGELOG.md`](./CHANGELOG.md) for history.
 
 ## License
 

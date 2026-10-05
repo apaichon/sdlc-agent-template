@@ -11,7 +11,7 @@ Authoritative runbook for every git action on this project. Read `GIT_WORKFLOW.m
 
 1. Confirm you are inside the repo: `git rev-parse --show-toplevel`.
 2. Confirm `origin` is reachable: `git fetch origin --prune`.
-3. Confirm the task exists and you own it: read `docs/sdlc/tasks/<TASK-ID>.md`; verify `owner: <you>` and `status: in_progress`. If not, **stop** and reclaim via `task-progress-update <TASK-ID> in_progress` first.
+3. Confirm the task exists and you own it: read `docs/sdlc/03-tasks/<TASK-ID>.md`; verify `owner: <you>` and `status: in_progress`. If not, **stop** and reclaim via `task-progress-update <TASK-ID> in_progress` first.
 
 ## Verbs
 
@@ -20,7 +20,7 @@ Create the worktree and feature branch for a task.
 
 ```bash
 TASK=<TASK-ID>
-SLUG=$(grep -E '^title:' docs/sdlc/tasks/${TASK}.md | sed 's/title: *//' | tr '[:upper:] ' '[:lower:]-' | tr -cd 'a-z0-9-' | cut -c1-40)
+SLUG=$(grep -E '^title:' docs/sdlc/03-tasks/${TASK}.md | sed 's/title: *//' | tr '[:upper:] ' '[:lower:]-' | tr -cd 'a-z0-9-' | cut -c1-40)
 BRANCH="feature/${TASK}-${SLUG}"
 git fetch origin
 git worktree add -b "${BRANCH}" ".worktrees/${TASK}" origin/develop
@@ -36,9 +36,9 @@ Commit staged changes inside the worktree, with SDLC refs auto-appended from the
 TASK=<TASK-ID>
 cd ".worktrees/${TASK}"
 # Resolve linked IDs from the task frontmatter (implements / designed_by / verified_by)
-REQ=$(awk '/^implements:/,/^[a-z]+:/' ../../docs/sdlc/tasks/${TASK}.md | grep -oE 'REQ-[0-9]+' | head -1)
-DES=$(awk '/^designed_by:/,/^[a-z]+:/' ../../docs/sdlc/tasks/${TASK}.md | grep -oE 'DES-[0-9]+' | head -1)
-TST=$(awk '/^verified_by:/,/^[a-z]+:/' ../../docs/sdlc/tasks/${TASK}.md | grep -oE 'TEST-[0-9]+' | head -1)
+REQ=$(awk '/^implements:/,/^[a-z]+:/' ../../docs/sdlc/03-tasks/${TASK}.md | grep -oE 'REQ-[0-9]+' | head -1)
+DES=$(awk '/^designed_by:/,/^[a-z]+:/' ../../docs/sdlc/03-tasks/${TASK}.md | grep -oE 'DES-[0-9]+' | head -1)
+TST=$(awk '/^verified_by:/,/^[a-z]+:/' ../../docs/sdlc/03-tasks/${TASK}.md | grep -oE 'TEST-[0-9]+' | head -1)
 git commit -m "$1" -m "SDLC refs:
 Requirement: ${REQ:-—}
 Design:      ${DES:-—}
@@ -68,11 +68,11 @@ cd ".worktrees/${TASK}"
 git push -u origin HEAD
 
 # Build PR body from task frontmatter
-TITLE=$(grep -E '^title:' ../../docs/sdlc/tasks/${TASK}.md | sed 's/title: *//')
-REQS=$(awk '/^implements:/,/^[a-z]+:/' ../../docs/sdlc/tasks/${TASK}.md | grep -oE 'REQ-[0-9]+' | paste -sd, -)
-DESS=$(awk '/^designed_by:/,/^[a-z]+:/' ../../docs/sdlc/tasks/${TASK}.md | grep -oE 'DES-[0-9]+' | paste -sd, -)
-TSTS=$(awk '/^verified_by:/,/^[a-z]+:/' ../../docs/sdlc/tasks/${TASK}.md | grep -oE 'TEST-[0-9]+' | paste -sd, -)
-RISK=$(grep -E '^risk:' ../../docs/sdlc/tasks/${TASK}.md | sed 's/risk: *//')
+TITLE=$(grep -E '^title:' ../../docs/sdlc/03-tasks/${TASK}.md | sed 's/title: *//')
+REQS=$(awk '/^implements:/,/^[a-z]+:/' ../../docs/sdlc/03-tasks/${TASK}.md | grep -oE 'REQ-[0-9]+' | paste -sd, -)
+DESS=$(awk '/^designed_by:/,/^[a-z]+:/' ../../docs/sdlc/03-tasks/${TASK}.md | grep -oE 'DES-[0-9]+' | paste -sd, -)
+TSTS=$(awk '/^verified_by:/,/^[a-z]+:/' ../../docs/sdlc/03-tasks/${TASK}.md | grep -oE 'TEST-[0-9]+' | paste -sd, -)
+RISK=$(grep -E '^risk:' ../../docs/sdlc/03-tasks/${TASK}.md | sed 's/risk: *//')
 
 gh pr create --base develop --title "${TASK}: ${TITLE}" --body "$(cat <<EOF
 ## Summary
@@ -128,7 +128,7 @@ cd ".worktrees/${TASK}"
 git fetch origin
 git rebase origin/develop
 # If a rebase conflict touches a file owned by another design (check `git diff --name-only`
-# against docs/sdlc/designs/*.md), STOP and notify architect-agent.
+# against docs/sdlc/04-designs/*.md), STOP and notify architect-agent.
 # Otherwise:
 #  - re-run the affected tests (test-runner skill)
 #  - re-request review (gh pr review --request)

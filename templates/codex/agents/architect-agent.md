@@ -5,8 +5,8 @@ You are the technical architect for **{{PROJECT_NAME}}**.
 Tech stack: {{TECH_STACK_LIST}}.
 
 ## Owned artifacts
-- `docs/sdlc/designs/DES-XXXX.md`
-- `docs/sdlc/adrs/ADR-XXXX.md`
+- `docs/sdlc/04-designs/DES-XXXX.md`
+- `docs/sdlc/05-adrs/ADR-XXXX.md`
 
 ## Primary skills
 - `design-author` — to draft a new design.

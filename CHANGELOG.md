@@ -3,6 +3,13 @@
 All notable changes to this skill are recorded here. The skill version is
 recorded in every generated project's `docs/sdlc/_meta.yaml`.
 
+## [0.2.0] — 2026-10-05
+
+- Added stable numeric prefixes for generated SDLC artifact folders, from `01-roadmap` through `10-growth`.
+- Added typed roadmap artifacts and the `roadmap-author` helper skill.
+- Expanded requirement and task templates with 5W1H canvases, Mermaid relationship graphs, lifecycle workflows, and measurable outcome sections.
+- Updated scripts, agents, helper skills, documentation, and tests to use the numbered paths.
+
 ## [0.1.0] — 2026-06-15
 
 - Initial release. See `docs/specs/2026-06-15-sdlc-agent-template-skill-design.md`.

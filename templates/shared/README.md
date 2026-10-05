@@ -12,7 +12,7 @@
 
 ## SDLC
 
-See `CONVENTIONS.md` for the document conventions and `docs/sdlc/_templates/` for blank artifact templates.
+See `CONVENTIONS.md` for the numbered document layout and `docs/sdlc/_templates/` for blank artifact templates. Begin with `01-roadmap`, capture 5W1H requirements in `02-requirements`, and track executable work in `03-tasks`.
 
 Run `node scripts/sdlc-graph.js` to generate the dependency graph.
 
@@ -20,10 +20,23 @@ Run `node scripts/sdlc-graph.js` to generate the dependency graph.
 
 GitFlow (`main` / `develop` / `feature/*` / `release/*` / `hotfix/*`) with **one worktree per task** under `.worktrees/<TASK-ID>/`. Read `GIT_WORKFLOW.md` once for the rules; agents invoke the `git-workflow` skill (`.claude/skills/git-workflow/SKILL.md`) for every git action. Coordination across agents uses **sync / parallel / resync** modes — see `CONVENTIONS.md`.
 
-## Agents & skills
+## Roster
 
-- Agents live under `.claude/agents/` (Claude Code) and/or `AGENTS.md` + `agents/` (Codex).
-- Skills live under `.claude/skills/` (Claude Code).
+Agents live under `.claude/agents/` (Claude Code) and/or `AGENTS.md` + `agents/` (Codex):
+
+- `pm-agent` — roadmap outcomes, 5W1H requirements, task decomposition, and sprint planning.
+- `architect-agent` — designs and ADRs.
+- One `{role}-dev-agent` per configured development role — task implementation.
+- `qa-agent` — tests and quality gates.
+- `devops-agent` — deployments and operations.
+- `docs-agent` — documentation consistency.
+- `sdlc-orchestrator` — propagation, graph export, retrospectives, and coordination.
+
+Claude helper skills live under `.claude/skills/`:
+
+- Planning and authoring: `roadmap-author`, `requirement-author`, `design-author`, `adr-writer`, `task-author`, `sprint-planner`.
+- Delivery: `task-implementer`, `git-workflow`, `code-reviewer`, `test-writer`, `test-runner`, `deploy-runner`.
+- Operations and governance: `incident-responder`, `task-progress-update`, `sdlc-graph-export`, `risk-review`, `sprint-retrospective`, `docs-updater`.
 
 ## Optional: enable auto-propagation hook
 

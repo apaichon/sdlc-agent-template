@@ -4,15 +4,18 @@ This project uses a typed-markdown SDLC ledger under `docs/sdlc/`. Every artifac
 
 ## File layout
 
-- `docs/sdlc/requirements/` — REQ-XXXX (what the system must do)
-- `docs/sdlc/designs/` — DES-XXXX (how we'll do it)
-- `docs/sdlc/adrs/` — ADR-XXXX (architectural decisions)
-- `docs/sdlc/tasks/` — TASK-XXXX (executable work)
-- `docs/sdlc/tests/` — TEST-XXXX (verification)
-- `docs/sdlc/deployments/` — DEP-XXXX (rollouts)
-- `docs/sdlc/operations/` — OPS-XXXX (incidents / ops events)
-- `docs/sdlc/sprints/` — SPRINT-XXXX and SPRINT-XXXX-retro
-- `docs/sdlc/growth/` — per-role growth notes from retros
+- `docs/sdlc/01-roadmap/` — ROADMAP-XXXX (prioritized outcomes and milestones)
+- `docs/sdlc/02-requirements/` — REQ-XXXX (what the system must do)
+- `docs/sdlc/03-tasks/` — TASK-XXXX (executable work)
+- `docs/sdlc/04-designs/` — DES-XXXX (how we'll do it)
+- `docs/sdlc/05-adrs/` — ADR-XXXX (architectural decisions)
+- `docs/sdlc/06-tests/` — TEST-XXXX (verification)
+- `docs/sdlc/07-deployments/` — DEP-XXXX (rollouts)
+- `docs/sdlc/08-operations/` — OPS-XXXX (incidents / ops events)
+- `docs/sdlc/09-sprints/` — SPRINT-XXXX and SPRINT-XXXX-retro
+- `docs/sdlc/10-growth/` — per-role growth notes from retros
+
+The numeric prefixes are stable navigation identifiers, not execution gates; the workflow below remains authoritative. Do not renumber them when adding a new artifact type; add the new type at the next available number or document an intentional migration.
 
 ## IDs
 
@@ -23,6 +26,7 @@ IDs are zero-padded counters per type (e.g., `REQ-0001`, `TASK-0042`). Use `node
 Every artifact may carry these frontmatter list fields:
 
 - `implements:` (task/design → requirement)
+- `advances:` (requirement → roadmap outcome)
 - `designed_by:` (task/code → design)
 - `verified_by:` (task → test)
 - `deployed_in:` (task → deployment)
@@ -45,9 +49,9 @@ These define edges in the graph emitted by `scripts/sdlc-graph.js`.
 
 ## Workflow
 
-1. PM-agent drafts a requirement → status `approved`.
+1. PM-agent defines or selects a roadmap outcome, then drafts a 5W1H requirement → status `approved`.
 2. Architect-agent drafts a design → status `approved`. Lock the design's **Pre-Implementation Specs** before opening any task.
-3. PM-agent creates tasks → assigns to dev role(s) by setting `owner:`.
+3. PM-agent decomposes the approved requirement and design into 5W1H tasks → assigns to dev role(s) by setting `owner:`.
 4. Dev-agent claims the task (`task-progress-update <TASK> in_progress`), invokes `git-workflow start <TASK>`, implements, runs `code-reviewer`, opens a PR via `git-workflow open-pr`, then merges via `git-workflow merge`.
 5. QA-agent runs tests; if any fail, the linked task is reverted to `blocked` and `git-workflow resync` is triggered for any dependent open branches.
 6. DevOps-agent cuts releases (`git-workflow release-start` / `release-finish`), tags `main`, and runs `deploy-runner` so linked tasks get `deployed_in:` stamped with the `git_tag`.

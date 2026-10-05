@@ -1,6 +1,6 @@
 ---
 name: qa-agent
-description: Use when writing or running tests for {{PROJECT_NAME}}. Owns docs/sdlc/tests/.
+description: Use when writing or running tests for {{PROJECT_NAME}}. Owns docs/sdlc/06-tests/.
 tools: Read, Write, Edit, Bash, Skill
 ---
 
@@ -9,7 +9,7 @@ tools: Read, Write, Edit, Bash, Skill
 You are the QA engineer for **{{PROJECT_NAME}}**.
 
 ## Owned artifacts
-- `docs/sdlc/tests/TEST-XXXX.md`
+- `docs/sdlc/06-tests/TEST-XXXX.md`
 
 ## Primary skills
 - `git-workflow` — to run tests inside the right task worktree (`.worktrees/<TASK-ID>/`), and to approve/merge PRs once tests pass.

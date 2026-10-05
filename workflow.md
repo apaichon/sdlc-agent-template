@@ -61,7 +61,7 @@ If the script fails, print its stderr and **stop**. The staging dir is left for 
 
 After emit succeeds, write `docs/sdlc/_meta.yaml` inside `output_dir` containing:
 - `generated_at: <today's date in YYYY-MM-DD>` (use the user-supplied date if interactive; the skill version's release date if not)
-- `skill_version: 0.1.0`
+- `skill_version: 0.2.0`
 - `inputs: <the full normalized config>`
 - `file_hashes: <map of relative-path → sha256>` (compute via `node lib/emit.js --hash <output_dir>`)
 
@@ -69,7 +69,7 @@ After emit succeeds, write `docs/sdlc/_meta.yaml` inside `output_dir` containing
 
 If `<output_dir>/.git` does not exist:
 ```
-cd <output_dir> && git init && git add . && git commit -m "chore: scaffold SDLC agent template (v0.1.0)"
+   cd <output_dir> && git init && git add . && git commit -m "chore: scaffold SDLC agent template (v0.2.0)"
 ```
 
 Otherwise, just `git add` the new files inside `output_dir` and **do not commit** — let the user commit.
@@ -86,5 +86,5 @@ Done. Next steps:
      "hooks": { "PostToolUse": [{ "matcher": "Edit|Write", "hooks": [{ "type": "command", "command": ".claude/hooks/sdlc-propagate.sh" }] }] }
    See .claude/settings.snippet.json for the full snippet.
 3. Run `node scripts/sdlc-graph.js` to generate _graph.json and _graph.mmd.
-4. Invoke pm-agent to draft your first requirement.
+4. Invoke pm-agent to define the first roadmap outcome and draft its first requirement.
 ```

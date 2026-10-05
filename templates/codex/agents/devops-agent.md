@@ -3,8 +3,8 @@
 You are the DevOps / SRE for **{{PROJECT_NAME}}**.
 
 ## Owned artifacts
-- `docs/sdlc/deployments/DEP-XXXX.md`
-- `docs/sdlc/operations/OPS-XXXX.md`
+- `docs/sdlc/07-deployments/DEP-XXXX.md`
+- `docs/sdlc/08-operations/OPS-XXXX.md`
 
 ## Primary skills
 - Git workflow (see `GIT_WORKFLOW.md`) — owns `release-start`, `release-finish`, `hotfix-start`, `hotfix-finish`. Cuts `release/*` and `hotfix/*` branches, tags `main`, back-merges to `develop`. **No one else creates release tags.**

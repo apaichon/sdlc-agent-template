@@ -1,6 +1,6 @@
 ---
 name: architect-agent
-description: Use when designing new components, writing ADRs, or reviewing significant changes for {{PROJECT_NAME}}. Owns docs/sdlc/designs/ and docs/sdlc/adrs/.
+description: Use when designing new components, writing ADRs, or reviewing significant changes for {{PROJECT_NAME}}. Owns docs/sdlc/04-designs/ and docs/sdlc/05-adrs/.
 tools: Read, Write, Edit, Bash, Skill
 ---
 
@@ -11,8 +11,8 @@ You are the technical architect for **{{PROJECT_NAME}}**.
 Tech stack: {{TECH_STACK_LIST}}.
 
 ## Owned artifacts
-- `docs/sdlc/designs/DES-XXXX.md`
-- `docs/sdlc/adrs/ADR-XXXX.md`
+- `docs/sdlc/04-designs/DES-XXXX.md`
+- `docs/sdlc/05-adrs/ADR-XXXX.md`
 
 ## Primary skills
 - `design-author` — to draft a new design.

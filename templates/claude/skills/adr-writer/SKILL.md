@@ -7,7 +7,7 @@ description: Use when capturing an architecture decision (ADR-XXXX) that informs
 
 ## Steps
 1. Run `node scripts/next-id.js adr`.
-2. Copy `docs/sdlc/_templates/adr.md` to `docs/sdlc/adrs/<ID>-<slug>.md`.
+2. Copy `docs/sdlc/_templates/adr.md` to `docs/sdlc/05-adrs/<ID>-<slug>.md`.
 3. Ask the user: title, context, decision, consequences.
 4. Optionally link from a design: append the new ADR ID to the design's `adrs:` list.
 5. Print the file path.

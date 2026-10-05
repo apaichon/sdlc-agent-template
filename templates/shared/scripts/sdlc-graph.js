@@ -6,7 +6,7 @@ import { readdirSync, readFileSync, writeFileSync, statSync, mkdirSync, existsSy
 import { join, relative, sep } from 'node:path';
 
 const ROOT = join('docs', 'sdlc');
-const EDGE_FIELDS = ['implements', 'designed_by', 'verified_by', 'deployed_in', 'blocks', 'blocked_by', 'related', 'adrs'];
+const EDGE_FIELDS = ['advances', 'implements', 'designed_by', 'verified_by', 'deployed_in', 'blocks', 'blocked_by', 'related', 'adrs'];
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {

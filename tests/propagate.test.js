@@ -2,10 +2,12 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
-const SCRIPT = '/Users/apaichon/libra/agentic-template/.claude/skills/sdlc-agent-template/templates/shared/scripts/sdlc-propagate.js';
+const SKILL_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
+const SCRIPT = join(SKILL_DIR, 'templates/shared/scripts/sdlc-propagate.js');
 
 function doc(fm, body = '# Body\n') {
   const lines = ['---'];
@@ -20,11 +22,11 @@ function doc(fm, body = '# Body\n') {
 
 test('task->done with failing verified_by reverts to blocked', () => {
   const proj = mkdtempSync(join(tmpdir(), 'prop-'));
-  mkdirSync(join(proj, 'docs/sdlc/tasks'), { recursive: true });
-  mkdirSync(join(proj, 'docs/sdlc/tests'), { recursive: true });
-  writeFileSync(join(proj, 'docs/sdlc/tests/TEST-0001.md'),
+  mkdirSync(join(proj, 'docs/sdlc/03-tasks'), { recursive: true });
+  mkdirSync(join(proj, 'docs/sdlc/06-tests'), { recursive: true });
+  writeFileSync(join(proj, 'docs/sdlc/06-tests/TEST-0001.md'),
     doc({ id: 'TEST-0001', type: 'test', title: 't', status: 'done', last_run: { date: '2026-06-15', result: 'fail' } }));
-  const taskPath = join(proj, 'docs/sdlc/tasks/TASK-0001.md');
+  const taskPath = join(proj, 'docs/sdlc/03-tasks/TASK-0001.md');
   writeFileSync(taskPath,
     doc({ id: 'TASK-0001', type: 'task', title: 'x', status: 'done', verified_by: ['TEST-0001'] }));
 
@@ -37,9 +39,9 @@ test('task->done with failing verified_by reverts to blocked', () => {
 
 test('task->blocked propagates blocked to its blocks list', () => {
   const proj = mkdtempSync(join(tmpdir(), 'prop2-'));
-  mkdirSync(join(proj, 'docs/sdlc/tasks'), { recursive: true });
-  const a = join(proj, 'docs/sdlc/tasks/TASK-0001.md');
-  const b = join(proj, 'docs/sdlc/tasks/TASK-0002.md');
+  mkdirSync(join(proj, 'docs/sdlc/03-tasks'), { recursive: true });
+  const a = join(proj, 'docs/sdlc/03-tasks/TASK-0001.md');
+  const b = join(proj, 'docs/sdlc/03-tasks/TASK-0002.md');
   writeFileSync(a, doc({ id: 'TASK-0001', type: 'task', title: 'A', status: 'blocked', blocks: ['TASK-0002'] }));
   writeFileSync(b, doc({ id: 'TASK-0002', type: 'task', title: 'B', status: 'proposed' }));
 
@@ -50,11 +52,11 @@ test('task->blocked propagates blocked to its blocks list', () => {
 
 test('requirement->cancelled cancels implementing tasks that are not done', () => {
   const proj = mkdtempSync(join(tmpdir(), 'prop3-'));
-  mkdirSync(join(proj, 'docs/sdlc/requirements'), { recursive: true });
-  mkdirSync(join(proj, 'docs/sdlc/tasks'), { recursive: true });
-  const r = join(proj, 'docs/sdlc/requirements/REQ-0001.md');
-  const t1 = join(proj, 'docs/sdlc/tasks/TASK-0001.md');
-  const t2 = join(proj, 'docs/sdlc/tasks/TASK-0002.md');
+  mkdirSync(join(proj, 'docs/sdlc/02-requirements'), { recursive: true });
+  mkdirSync(join(proj, 'docs/sdlc/03-tasks'), { recursive: true });
+  const r = join(proj, 'docs/sdlc/02-requirements/REQ-0001.md');
+  const t1 = join(proj, 'docs/sdlc/03-tasks/TASK-0001.md');
+  const t2 = join(proj, 'docs/sdlc/03-tasks/TASK-0002.md');
   writeFileSync(r, doc({ id: 'REQ-0001', type: 'requirement', title: 'R', status: 'cancelled' }));
   writeFileSync(t1, doc({ id: 'TASK-0001', type: 'task', title: 'A', status: 'in_progress', implements: ['REQ-0001'] }));
   writeFileSync(t2, doc({ id: 'TASK-0002', type: 'task', title: 'B', status: 'done', implements: ['REQ-0001'] }));
@@ -67,10 +69,10 @@ test('requirement->cancelled cancels implementing tasks that are not done', () =
 
 test('deployment->done stamps deployed_in on artifact tasks and bumps updated', () => {
   const proj = mkdtempSync(join(tmpdir(), 'prop4-'));
-  mkdirSync(join(proj, 'docs/sdlc/deployments'), { recursive: true });
-  mkdirSync(join(proj, 'docs/sdlc/tasks'), { recursive: true });
-  const d = join(proj, 'docs/sdlc/deployments/DEP-0001.md');
-  const t = join(proj, 'docs/sdlc/tasks/TASK-0001.md');
+  mkdirSync(join(proj, 'docs/sdlc/07-deployments'), { recursive: true });
+  mkdirSync(join(proj, 'docs/sdlc/03-tasks'), { recursive: true });
+  const d = join(proj, 'docs/sdlc/07-deployments/DEP-0001.md');
+  const t = join(proj, 'docs/sdlc/03-tasks/TASK-0001.md');
   writeFileSync(d, doc({ id: 'DEP-0001', type: 'deployment', title: 'D', status: 'done', artifacts: ['TASK-0001'] }));
   writeFileSync(t, doc({ id: 'TASK-0001', type: 'task', title: 'X', status: 'done', deployed_in: [], updated: '2020-01-01' }));
 

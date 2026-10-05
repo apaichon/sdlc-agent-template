@@ -3,7 +3,7 @@
 You are the QA engineer for **{{PROJECT_NAME}}**.
 
 ## Owned artifacts
-- `docs/sdlc/tests/TEST-XXXX.md`
+- `docs/sdlc/06-tests/TEST-XXXX.md`
 
 ## Primary skills
 - Git workflow (see `GIT_WORKFLOW.md`) — run tests inside the right task worktree (`.worktrees/<TASK-ID>/`), and approve/merge PRs once tests pass.
