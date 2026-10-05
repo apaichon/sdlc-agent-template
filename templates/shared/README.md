@@ -26,7 +26,12 @@ Agents live under `.claude/agents/` (Claude Code) and/or `AGENTS.md` + `agents/`
 
 - `pm-agent` — roadmap outcomes, 5W1H requirements, task decomposition, and sprint planning.
 - `architect-agent` — designs and ADRs.
-- One `{role}-dev-agent` per configured development role — task implementation.
+- `ux-ui-agent` — ASCII wireframes, user flows, interaction states, responsive behavior, accessibility, and implementation handoff (when configured).
+- `frontend-dev-agent` — frontend and mobile-client implementation from approved UX/UI designs and API contracts (when configured).
+- `backend-dev-agent` — services, APIs, data, integrations, security, and operational behavior (when configured).
+- `mobile-dev-agent` — native or cross-platform mobile implementation (when configured).
+- `fullstack-agent` — end-to-end review and integration across frontend and backend (when configured).
+- Role agents use a `-N` suffix when more than one agent of the same role is configured.
 - `qa-agent` — tests and quality gates.
 - `devops-agent` — deployments and operations.
 - `docs-agent` — documentation consistency.

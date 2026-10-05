@@ -3,6 +3,11 @@
 All notable changes to this skill are recorded here. The skill version is
 recorded in every generated project's `docs/sdlc/_meta.yaml`.
 
+## [0.3.0] — 2026-10-05
+
+- Added specialized `ux-ui-agent`, `frontend-dev-agent`, `backend-dev-agent`, and `fullstack-agent` briefs.
+- Added ASCII UX/UI wireframe and state-design guidance, explicit frontend/mobile and backend boundaries, and full-stack contract/integration review responsibilities.
+
 ## [0.2.1] — 2026-10-05
 
 - Added a planning-first usage guide with a review gate before implementation.

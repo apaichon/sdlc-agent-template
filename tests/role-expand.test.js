@@ -30,7 +30,23 @@ test('multiple roles expand independently', () => {
   ]);
 });
 
-test('files without __ROLE__ are returned unchanged with role=null', () => {
+test('specialist agent stems use concise role-specific names', () => {
+  const out = expandRoleFile('agents/__AGENT_STEM__.md', [
+    { role: 'ux-ui', count: 1 },
+    { role: 'frontend', count: 1 },
+    { role: 'backend', count: 1 },
+    { role: 'fullstack', count: 2 }
+  ]);
+  assert.deepEqual(out.map(o => o.path), [
+    'agents/ux-ui-agent.md',
+    'agents/frontend-dev-agent.md',
+    'agents/backend-dev-agent.md',
+    'agents/fullstack-agent-1.md',
+    'agents/fullstack-agent-2.md'
+  ]);
+});
+
+test('files without a role token are returned unchanged with role=null', () => {
   const out = expandRoleFile('agents/qa-agent.md',
     [{ role: 'backend', count: 2 }]);
   assert.deepEqual(out, [{ path: 'agents/qa-agent.md', role: null, index: 1, suffix: '' }]);

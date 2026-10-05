@@ -8,7 +8,12 @@ Tech stack: {{TECH_STACK_LIST}}.
 
 - `pm-agent` — defines roadmap outcomes, captures 5W1H requirements, decomposes tasks, and plans sprints. See `agents/pm-agent.md`.
 - `architect-agent` — owns designs and ADRs. See `agents/architect-agent.md`.
-- One `{role}-dev-agent` per dev role (with `-N` suffix where count > 1). See `agents/`.
+- `ux-ui-agent` — creates reviewable ASCII wireframes, user flows, states, responsive behavior, accessibility criteria, and frontend handoffs when the `ux-ui` role is configured.
+- `frontend-dev-agent` — implements accessible web and mobile-client experiences from approved UX/UI designs and API contracts when the `frontend` role is configured.
+- `backend-dev-agent` — implements APIs, services, data, integrations, security, and operational behavior when the `backend` role is configured.
+- `mobile-dev-agent` — implements native or cross-platform mobile work when the `mobile` role is configured.
+- `fullstack-agent` — reviews and integrates frontend and backend work end to end when the `fullstack` role is configured.
+- Configured roles use a `-N` suffix when their count is greater than one. See `agents/`.
 - `qa-agent` — writes and runs tests. See `agents/qa-agent.md`.
 - `devops-agent` — owns deployments and operations.
 - `docs-agent` — keeps meta docs current.

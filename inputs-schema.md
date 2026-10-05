@@ -16,7 +16,14 @@ Source of truth for both the interactive Q&A flow and the YAML config validator.
 | `sdlc_stages` | list[enum], subset of full set, non-empty | no | `[requirements, design, code, testing, deployment, operations]` | Stages to scaffold |
 | `risk_levels` | list[string], non-empty | no | `[low, medium, high, critical]` | Used in the `risk:` enum |
 
-Known roles (interactive Q&A multiple choice): `product`, `architect`, `backend`, `frontend`, `mobile`, `qa`, `devops`, `docs`, `Other`.
+Known roles (interactive Q&A multiple choice): `product`, `architect`, `ux-ui`, `backend`, `frontend`, `mobile`, `fullstack`, `qa`, `devops`, `docs`, `Other`.
+
+Specialized generated agents:
+
+- `ux-ui` → `ux-ui-agent`: text-first UX/UI design with ASCII wireframes, user flows, responsive states, accessibility, and frontend handoff.
+- `frontend` → `frontend-dev-agent`: web and mobile-client implementation from approved UX/UI and API contracts.
+- `backend` → `backend-dev-agent`: APIs, services, persistence, security, integrations, and operational behavior.
+- `fullstack` → `fullstack-agent`: cross-stack review, contract verification, and frontend/backend integration.
 
 ## YAML config example
 

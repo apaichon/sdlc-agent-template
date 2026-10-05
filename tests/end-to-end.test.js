@@ -84,3 +84,56 @@ test('end-to-end: example config generates a complete project tree', () => {
   assert.match(task, /## Execution workflow/);
   assert.match(task, /## Outcome/);
 });
+
+test('end-to-end: specialist role agents have distinct names and responsibilities', () => {
+  const outDir = mkdtempSync(join(tmpdir(), 'e2e-specialists-')) + '/proj';
+  const config = {
+    project_name: 'connected-app',
+    description: 'A connected web and mobile product.',
+    tech_stack: ['TypeScript', 'React Native', 'Go', 'Postgres'],
+    team_roles: [
+      { role: 'ux-ui', count: 1 },
+      { role: 'frontend', count: 1 },
+      { role: 'backend', count: 1 },
+      { role: 'fullstack', count: 1 }
+    ],
+    sprint_length_days: 14,
+    target_platform: 'both',
+    output_dir: outDir,
+    sdlc_stages: ['requirements', 'design', 'code', 'testing', 'deployment', 'operations'],
+    risk_levels: ['low', 'medium', 'high', 'critical']
+  };
+
+  emit({ config, templatesRoot: join(SKILL_DIR, 'templates'), outputDir: outDir });
+
+  for (const prefix of ['.claude/agents', 'agents']) {
+    assert.ok(existsSync(join(outDir, prefix, 'ux-ui-agent.md')));
+    assert.ok(existsSync(join(outDir, prefix, 'frontend-dev-agent.md')));
+    assert.ok(existsSync(join(outDir, prefix, 'backend-dev-agent.md')));
+    assert.ok(existsSync(join(outDir, prefix, 'fullstack-agent.md')));
+  }
+
+  const ux = readFileSync(join(outDir, '.claude/agents/ux-ui-agent.md'), 'utf8');
+  assert.match(ux, /ASCII wireframes/);
+  assert.match(ux, /empty\/loading\/error\/success states/);
+  assert.match(ux, /owner: ux-ui/);
+
+  const frontend = readFileSync(join(outDir, '.claude/agents/frontend-dev-agent.md'), 'utf8');
+  assert.match(frontend, /web and mobile/);
+  assert.match(frontend, /approved ASCII UX\/UI design/);
+  assert.match(frontend, /owner: frontend-dev/);
+
+  const backend = readFileSync(join(outDir, '.claude/agents/backend-dev-agent.md'), 'utf8');
+  assert.match(backend, /services, APIs, schemas, persistence/);
+  assert.match(backend, /Never silently change a consumed contract/);
+  assert.match(backend, /owner: backend-dev/);
+
+  const fullstack = readFileSync(join(outDir, '.claude/agents/fullstack-agent.md'), 'utf8');
+  assert.match(fullstack, /integration expert/);
+  assert.match(fullstack, /frontend, mobile, backend/);
+  assert.match(fullstack, /owner: fullstack/);
+
+  for (const file of [ux, frontend, backend, fullstack]) {
+    assert.doesNotMatch(file, /\{\{[A-Z][A-Z0-9_]*\}\}/);
+  }
+});

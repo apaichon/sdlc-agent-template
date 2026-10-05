@@ -1,6 +1,6 @@
 # sdlc-agent-template
 
-A Claude Code / Codex **skill** that scaffolds a complete SDLC-aware agent team for a new software project: role-based sub-agents (PM, architect, dev-per-role, QA, DevOps, docs, orchestrator), a fleet of helper skills, a typed-markdown doc model with a queryable dependency graph, sprint retrospectives, and an opt-in auto-propagation hook.
+A Claude Code / Codex **skill** that scaffolds a complete SDLC-aware agent team for a new software project: role-based sub-agents (PM, architect, ASCII UX/UI, frontend, backend, mobile, full-stack integration, QA, DevOps, docs, orchestrator), a fleet of helper skills, a typed-markdown doc model with a queryable dependency graph, sprint retrospectives, and an opt-in auto-propagation hook.
 
 See [`SKILL.md`](./SKILL.md) for the full skill spec and [`workflow.md`](./workflow.md) for the procedure the skill follows on every invocation.
 
@@ -73,6 +73,7 @@ Flags:
 ## What it generates
 
 - Role-based **sub-agents** for Claude Code and/or Codex.
+- Specialized delivery briefs: `ux-ui-agent` designs reviewable ASCII wireframes and flows; `frontend-dev-agent` covers web and mobile clients; `backend-dev-agent` covers services and data; `fullstack-agent` reviews and integrates both sides end to end.
 - Helper skills: `roadmap-author`, `requirement-author`, `task-author`, `design-author`, `task-implementer`, `code-reviewer`, `test-writer`, `test-runner`, `deploy-runner`, `incident-responder`, `sprint-planner`, `sprint-retrospective`, `task-progress-update`, `sdlc-graph-export`, `risk-review`, `docs-updater`, `adr-writer`, `git-workflow`.
 - A numbered typed-markdown doc model under `docs/sdlc/` whose frontmatter doubles as a dependency graph (roadmap → requirements → designs → tasks → tests → deployments → operations). Requirement and task templates include 5W1H canvases, Mermaid graphs, workflows, and explicit outcomes.
 - `scripts/sdlc-graph.js` — walks the docs and emits `_graph.json` + `_graph.mmd`.
@@ -89,7 +90,7 @@ Runs the node test suite under `tests/`.
 
 ## Version
 
-Current: **0.2.1**. The version is stamped into every generated project's `docs/sdlc/_meta.yaml`. See [`CHANGELOG.md`](./CHANGELOG.md) for history.
+Current: **0.3.0**. The version is stamped into every generated project's `docs/sdlc/_meta.yaml`. See [`CHANGELOG.md`](./CHANGELOG.md) for history.
 
 ## License
 

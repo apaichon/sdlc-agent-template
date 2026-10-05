@@ -61,7 +61,7 @@ If the script fails, print its stderr and **stop**. The staging dir is left for 
 
 After emit succeeds, write `docs/sdlc/_meta.yaml` inside `output_dir` containing:
 - `generated_at: <today's date in YYYY-MM-DD>` (use the user-supplied date if interactive; the skill version's release date if not)
-- `skill_version: 0.2.1`
+- `skill_version: 0.3.0`
 - `inputs: <the full normalized config>`
 - `file_hashes: <map of relative-path → sha256>` (compute via `node lib/emit.js --hash <output_dir>`)
 
@@ -69,7 +69,7 @@ After emit succeeds, write `docs/sdlc/_meta.yaml` inside `output_dir` containing
 
 If `<output_dir>/.git` does not exist:
 ```
-   cd <output_dir> && git init && git add . && git commit -m "chore: scaffold SDLC agent template (v0.2.1)"
+   cd <output_dir> && git init && git add . && git commit -m "chore: scaffold SDLC agent template (v0.3.0)"
 ```
 
 Otherwise, just `git add` the new files inside `output_dir` and **do not commit** — let the user commit.
